@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: [[URL_WEB]]/sitemap.xml
+Sitemap: https://transportesjulio.com.ar/sitemap.xml

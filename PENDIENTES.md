@@ -1,30 +1,13 @@
-# Pendientes para publicar la web
+# Pendientes después del lanzamiento
 
-## Lanzamiento
+La web está publicada en https://transportesjulio.com.ar. Lo que falta se hace en Google, no en el código.
 
-**Primer paso: salir del modo revisión.** Hoy ninguna página se indexa mientras Julio revisa. Al publicar con el dominio final, hacer estos cambios juntos:
+## Google Search Console
 
-- Sacar `X-Robots-Tag: noindex, nofollow` de `_headers`, junto con su comentario.
-- Sacar `<meta name="robots" content="noindex">` de `privacidad/index.html`.
-- Volver a sumar `[[URL_WEB]]/privacidad/` a `sitemap.xml`.
+- Agregar la propiedad de dominio `transportesjulio.com.ar` y verificarla con el registro DNS que indica Google, desde el panel de Cloudflare.
+- En "Sitemaps", enviar `https://transportesjulio.com.ar/sitemap.xml`.
+- En "Inspección de URLs", pedir la indexación del home y de las páginas de Escobar y Tigre.
 
-**HSTS:** sumar `includeSubDomains` en `_headers` cuando el dominio final esté conectado con HTTPS en todos sus subdominios.
+## Ficha de Google Maps
 
-## Política de privacidad
-
-| Marca visible | Dónde está | Qué se necesita |
-|---|---|---|
-| `[[NOMBRE_TITULAR]]` | `privacidad/index.html`: Responsable | Nombre del titular de la empresa |
-| `[[FECHA_PUBLICACION]]` | `privacidad/index.html`: debajo del título | Fecha de publicación de la política |
-
-## Dominio y URL final: `[[URL_WEB]]`
-
-Reemplazar `[[URL_WEB]]` por la dirección definitiva, sin barra final, buscando en todo el proyecto.
-
-En el lanzamiento, reemplazar también `https://transportes-julio-web.kharv.workers.dev` por el dominio final: es la dirección provisoria de `og:url`, `og:image` y `twitter:image` en las 4 páginas.
-
-| Archivo | Dónde |
-|---|---|
-| `index.html`, `mudanzas-escobar/index.html`, `mudanzas-tigre/index.html` | `canonical` y JSON-LD |
-| `robots.txt` | Línea `Sitemap` |
-| `sitemap.xml` | `<loc>` de las 3 URLs, más la de Privacidad al sumarla |
+- En el Perfil de Empresa de Transportes Julio, cargar `https://transportesjulio.com.ar` como sitio web.

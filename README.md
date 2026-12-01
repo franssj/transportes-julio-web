@@ -15,7 +15,7 @@ js/main.js                     Header, fila de links, animaciones, parallax, rut
 js/cotizador.js                Formulario de 5 pasos y mensaje de WhatsApp
 assets/img/                    Fotos y logo: se reemplazan pisando el archivo
 assets/fonts/                  Inter 400, 500, 600 y 700 (texto) y Barlow Semi Condensed 600, 700 y 700 itálica (títulos), en woff2, con su licencia (SIL OFL, en OFL.txt)
-robots.txt, sitemap.xml        Con [[URL_WEB]]
+robots.txt, sitemap.xml        Con https://transportesjulio.com.ar
 PENDIENTES.md                  Lo que falta confirmar o conseguir
 ```
 
@@ -109,7 +109,7 @@ Live Server inyecta un `<script>` en línea para recargar la página sola, y la 
 
 ## 7. Headers de seguridad para producción
 
-La CSP por `<meta>` no admite `frame-ancestors`. Al publicar, configurá estos headers en el hosting:
+La CSP por `<meta>` no admite `frame-ancestors`. Por eso estos headers se envían desde `_headers`, que Cloudflare Workers aplica a todas las páginas:
 
 ```
 Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -120,7 +120,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 ```
 
-Activá HSTS recién cuando HTTPS funcione en el dominio y en todos sus subdominios.
+El sitio se publica en https://transportesjulio.com.ar. La redirección de `www` al dominio sin `www` se hace con una regla de redirección en el panel de Cloudflare, no en el código.
 
 ## 8. Estado de las pruebas
 
